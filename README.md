@@ -1,27 +1,16 @@
 # the-blue-cloud
 
-A web app for sending and tracking document requests at a university IT faculty, built in 2022 with React, GraphQL and MongoDB.
+`React 18` `Vite` `Tailwind CSS` `Apollo` `GraphQL` `Express` `MongoDB`
 
-At the time, students at the IT faculty of KMITL sent most requests through a Facebook group. Documents were hard to sort, and students couldn't see what had happened to a request. This project puts the forms, the uploads and the status in one place.
+A web app for sending and tracking document requests at a university IT faculty, built in 2022.
 
-## What it does
+At the time, students at the IT faculty of KMITL sent most requests through a Facebook group. Documents were hard to sort, you had to contact the person in charge yourself, and nobody could see what had happened to a request. This project puts the forms, the uploads and the status in one place.
 
-Students can:
+<img src="preview.png" alt="The student dashboard with four made-up requests: approved, in progress, waiting and rejected" width="100%">
 
-- read faculty news, search it and filter it by topic
-- open a form, download the related files and upload their documents
-- follow each request through waiting, in progress, and approved or rejected, with a note from staff if it is rejected
+## Quick start
 
-Staff can:
-
-- write and edit news posts with images
-- create forms, attach files and edit the form details
-- review submissions, change their status and leave a note
-- see how many posts, forms and open submissions there are
-
-## Run it
-
-I checked the backend and the frontend build with Node.js 16. You also need MongoDB, and a Firebase project with Storage turned on for file uploads.
+You need Node.js 16, MongoDB and a Firebase project with Storage turned on for file uploads.
 
 1. Get the code.
 
@@ -65,18 +54,42 @@ I checked the backend and the frontend build with Node.js 16. You also need Mong
    npm run dev
    ```
 
+## How it works
+
+Students read faculty news, download forms, upload documents and follow each request. Staff write the news, create the forms, and approve or reject requests with a note.
+
+```
+Waiting ──> In progress ──> Approved
+                       └──> Reject, with a note
+```
+
+There are four Mongoose models: user, post, form and submission. [graphql-compose-mongoose](https://github.com/graphql-compose/graphql-compose-mongoose) turns them into GraphQL types, so most queries and mutations are one line:
+
+```js
+exports.createOneSubmission = SubmissionTC.getResolver("createOne")
+exports.updateSubmissionId = SubmissionTC.getResolver("updateById")
+```
+
+Relations are added on top, so one query can fetch a form with its submissions and who sent them. Uploaded files go to Firebase Storage, and MongoDB only keeps the links.
+
+```
+backend/src/
+├── models/             Mongoose schemas
+└── graphql/            queries, mutations, relations
+frontend/src/
+├── pages/admin/        dashboard, posts, forms, submissions
+├── pages/student/      news, forms, requests
+└── routes/Router.jsx   shows pages by role
+```
+
 ## Known issues
 
 - The API doesn't check who is calling it. Roles only change what the frontend shows, so don't put this online with real documents.
 - File names are read from a hardcoded Firebase Storage address in `Desc.jsx`. With your own Firebase project, the page shows the full file link until you change it.
 
-## Built with
-
-React, Vite, Tailwind CSS, Ant Design, Apollo, Express, Mongoose and Firebase Storage.
-
 ## Team
 
-[@pengpal](https://github.com/pengpal), [@chayanpx](https://github.com/chayanpx) and [@jfornqz](https://github.com/jfornqz).
+[@pengpal](https://github.com/pengpal), [@chayanpx](https://github.com/chayanpx), [@jfornqz](https://github.com/jfornqz)
 
 <br>
 
