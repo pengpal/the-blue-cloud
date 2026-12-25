@@ -76,4 +76,4 @@ React, Vite, Tailwind CSS, Ant Design, Apollo, Express, Mongoose and Firebase St
 
 ## Team
 
-[@pengpal](https://github.com/pengpal), [@cchulalak](https://github.com/cchulalak) and [@jfornqz](https://github.com/jfornqz).
+[@pengpal](https://github.com/pengpal), [@chayanpx](https://github.com/chayanpx) and [@jfornqz](https://github.com/jfornqz).
