@@ -8,6 +8,7 @@ import Router from './routes/Router'
 
 import Sidebar from './components/Sidebar'
 import Navbar from './components/Navbar'
+import DemoNote from './demo/DemoNote'
 
 const App = () => {
     const { pathname } = useLocation()
@@ -32,6 +33,7 @@ const App = () => {
                     <Router user={user} cookie={cookie} />
                 </div>
             </div>
+            {import.meta.env.MODE === 'demo' && <DemoNote />}
         </Fragment>
     )
 }

@@ -16,7 +16,7 @@ const Modal = ({ setIsOpen, allData }) => {
     const handleOnChange = useCallback((e) => {
         const { id, value } = e.target
 
-        setSubmission({ [id]: value })
+        setSubmission((prev) => ({ ...prev, [id]: value }))
     }, [])
 
     const handleOnSubmit = useCallback(

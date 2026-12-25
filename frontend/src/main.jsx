@@ -8,11 +8,12 @@ import relativeTime from 'dayjs/plugin/relativeTime'
 import { ApolloClient, ApolloProvider, InMemoryCache } from '@apollo/client'
 import { BrowserRouter } from 'react-router-dom'
 import UserProvider from './contexts/UserContext'
+import link from './graphql/link'
 
 dayjs.extend(relativeTime)
 
 const client = new ApolloClient({
-    uri: 'http://localhost:4000/graphql',
+    link,
     cache: new InMemoryCache(),
     defaultOptions: {
         watchQuery: {
@@ -25,7 +26,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
         <ApolloProvider client={client}>
             <UserProvider>
-                <BrowserRouter>
+                <BrowserRouter basename={import.meta.env.BASE_URL}>
                     <App />
                 </BrowserRouter>
             </UserProvider>

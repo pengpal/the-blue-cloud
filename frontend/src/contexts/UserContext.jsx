@@ -44,12 +44,15 @@ const UserProvider = ({ children }) => {
 
         try {
             const res = await login({ variables: record })
-            setCookie('token', res?.data?.login?.token, { maxAge: 86400 })
+            setCookie('token', res?.data?.login?.token, {
+                maxAge: 86400,
+                path: import.meta.env.BASE_URL,
+            })
             setUser(res?.data?.login?.user)
             if (res?.data?.login?.user?.role === 'Student') {
-                window.location.pathname = '/'
+                window.location.pathname = import.meta.env.BASE_URL
             } else {
-                window.location.pathname = '/dashboard'
+                window.location.pathname = `${import.meta.env.BASE_URL}dashboard`
             }
         } catch (e) {
             console.error(e)
@@ -57,9 +60,12 @@ const UserProvider = ({ children }) => {
     }, [])
 
     const handleOnLogout = useCallback(() => {
-        window.location.pathname = '/login'
+        window.location.pathname = `${import.meta.env.BASE_URL}login`
         setUser(null)
-        removeCookie('token', { maxAge: 86400, path: '/' })
+        removeCookie('token', {
+            maxAge: 86400,
+            path: import.meta.env.BASE_URL,
+        })
     }, [])
 
     return (

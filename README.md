@@ -8,11 +8,15 @@ A web app for sending and tracking document requests at a university IT faculty,
 
 `React 18` `Vite` `Tailwind CSS` `Apollo` `GraphQL` `Express` `MongoDB`
 
+[Try the demo](https://pengpal.github.io/the-blue-cloud/)
+
 </div>
 
 <img src="preview.png" alt="The student dashboard with four made-up requests: approved, in progress, waiting and rejected" width="100%">
 
 At the time, students at the IT faculty of KMITL sent most requests through a Facebook group. Documents were hard to sort, you had to contact the person in charge yourself, and nobody could see what had happened to a request. This project puts the forms, the uploads and the status in one place.
+
+The demo runs in the browser with made-up data and no backend. Log in as `student@example.com` or `admin@example.com` with the password `demo123`.
 
 ## Quick start
 
@@ -91,7 +95,6 @@ frontend/src/
 ## Known issues
 
 - The API doesn't check who is calling it. Roles only change what the frontend shows, so don't put this online with real documents.
-- File names are read from a hardcoded Firebase Storage address in `Desc.jsx`. With your own Firebase project, the page shows the full file link until you change it.
 
 ## Team
 

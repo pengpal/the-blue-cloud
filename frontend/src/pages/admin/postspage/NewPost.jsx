@@ -101,7 +101,7 @@ const Postspage = () => {
                     title: '',
                     desc: '',
                 })
-                window.location = '/posts'
+                window.location = `${import.meta.env.BASE_URL}posts`
             })
         },
         [fileList, post]

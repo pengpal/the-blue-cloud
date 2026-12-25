@@ -6,7 +6,7 @@ const Card = ({ title, post_by, desc, timestamp, images, topic }) => {
             <div className="rounded-xl shadow-lg border border-gray-200 bg-white px-6 py-6 space-y-4">
                 <div className="inline-flex">
                     <p className="text-xl font-bold">{post_by?.fullname}</p>
-                    <p className="pl-4">{dayjs().from(dayjs(timestamp))}</p>
+                    <p className="pl-4">{dayjs(timestamp).fromNow()}</p>
                 </div>
                 <div className="flex space-x-6">
                     {images.length === 0 ? (

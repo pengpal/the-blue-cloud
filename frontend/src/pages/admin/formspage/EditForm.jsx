@@ -44,7 +44,7 @@ const Postspage = () => {
                         },
                     },
                 })
-                window.location = '/forms'
+                window.location = `${import.meta.env.BASE_URL}forms`
             } catch {
                 console.log('error')
             }

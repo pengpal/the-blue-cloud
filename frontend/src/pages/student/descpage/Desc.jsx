@@ -9,6 +9,7 @@ import { useUserStorage } from '../../../contexts/UserContext'
 import { storage } from '../../../firebase'
 import { CREATE_SUBMISSION, UPDATE_SUBMISSION } from '../../../graphql/mutation'
 import { FORM_BY_ID } from '../../../graphql/query'
+import fileName from '../../../utils/fileName'
 
 const DescPage = () => {
     const { id } = useParams()
@@ -31,12 +32,7 @@ const DescPage = () => {
                 const { file: files } = submissionFiltered[0]
                 setFileList(
                     files.map((file) => ({
-                        name: file
-                            .replace(
-                                'https://firebasestorage.googleapis.com/v0/b/the-blue-cloud.appspot.com/o/files%2F',
-                                ''
-                            )
-                            .split('?')[0],
+                        name: fileName(file),
                     }))
                 )
             }
@@ -251,16 +247,7 @@ const DescPage = () => {
                                                                 width: 200,
                                                             }}
                                                         >
-                                                            {
-                                                                file
-                                                                    .replace(
-                                                                        'https://firebasestorage.googleapis.com/v0/b/the-blue-cloud.appspot.com/o/files%2F',
-                                                                        ''
-                                                                    )
-                                                                    .split(
-                                                                        '?'
-                                                                    )[0]
-                                                            }
+                                                            {fileName(file)}
                                                         </Typography.Text>
                                                         <p className="truncate overflow-hidden"></p>
                                                     </Space>

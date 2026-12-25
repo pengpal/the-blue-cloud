@@ -67,7 +67,7 @@ const Postspage = () => {
                 await updatePostById({
                     variables: { id: postId, record: { ...post } },
                 })
-                window.location = '/posts'
+                window.location = `${import.meta.env.BASE_URL}posts`
             } catch {
                 console.log('error')
             }
