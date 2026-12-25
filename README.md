@@ -1,12 +1,18 @@
-# the-blue-cloud
+<div align="center">
 
-`React 18` `Vite` `Tailwind CSS` `Apollo` `GraphQL` `Express` `MongoDB`
+<img src="icon.svg" alt="" width="112">
+
+# the-blue-cloud
 
 A web app for sending and tracking document requests at a university IT faculty, built in 2022.
 
-At the time, students at the IT faculty of KMITL sent most requests through a Facebook group. Documents were hard to sort, you had to contact the person in charge yourself, and nobody could see what had happened to a request. This project puts the forms, the uploads and the status in one place.
+`React 18` `Vite` `Tailwind CSS` `Apollo` `GraphQL` `Express` `MongoDB`
+
+</div>
 
 <img src="preview.png" alt="The student dashboard with four made-up requests: approved, in progress, waiting and rejected" width="100%">
+
+At the time, students at the IT faculty of KMITL sent most requests through a Facebook group. Documents were hard to sort, you had to contact the person in charge yourself, and nobody could see what had happened to a request. This project puts the forms, the uploads and the status in one place.
 
 ## Quick start
 
